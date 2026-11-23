@@ -1,0 +1,4 @@
+slow(stack(
+  sound([bd ~ bd ~]),
+  sound([hh hh hh hh])
+), 4)

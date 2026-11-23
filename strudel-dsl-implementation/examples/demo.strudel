@@ -1,0 +1,7 @@
+loop(
+  stack(
+    fast(sound([bd sn hh]), 2),
+    loop(sound([bd ~]), 3)
+  ),
+  2
+)

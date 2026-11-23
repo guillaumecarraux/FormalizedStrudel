@@ -1,0 +1,12 @@
+/* Basic rock beat example from Check-in 1 (https://fr.wikipedia.org/wiki/Backbeat) */
+
+slow( // slowed version of Check-in 1 example (secondsPerUnit is defined in AudioPlayer)
+  loop(stack(
+    sound([bd ~ bd ~]),
+    stack(
+      loop(fast(sound([hh hh hh hh]), 2), 2),
+      sound([~ sn ~ sn])
+    )
+  ), 2),
+  2.4
+)
