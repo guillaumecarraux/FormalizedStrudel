@@ -1,5 +1,6 @@
 import fastparse.*
 import java.nio.file.{Files, Path}
+import java.io.File
 import scala.util.control.NonFatal
 
 object Main:
@@ -28,8 +29,16 @@ object Main:
         println("Events:")
         events.foreach(println)
 
-        println("Playing...")
-        AudioPlayer.play(events)
+        // Make and save the mp3 sound file corresponding to the list of events
+        if events.nonEmpty then
+          // get the name of the .strudel file without the suffix (to name the output .wav file the same)
+          val inputFile = new File(args(0))
+          val name = inputFile.getName.stripSuffix(".strudel")
+
+          val outputDir = new File("outputs")
+          outputDir.mkdirs()
+
+          AudioPlayer.save(events, new File(outputDir, s"$name.wav"))
 
       case failure: Parsed.Failure =>
         Console.err.println(s"Parsing failed: ${failure.trace().longMsg}")
