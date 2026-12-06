@@ -30,29 +30,6 @@ object Interpreter:
           linearTransform(evalBeat(b), i.toDouble / n, 1.0 / n)
         }
 
-  // Compute the total duration of a pattern
-  def duration(pattern: Pattern): Double =
-    pattern match
-      case Pattern.SoundPattern(b) =>
-        1.0
-
-      case Pattern.Fast(p, f) =>
-        duration(p) / f
-
-      case Pattern.Slow(p, f) =>
-        duration(p) * f
-
-      case Pattern.Delay(p, d) =>
-        duration(p) + d
-
-      case Pattern.Cat(p1, p2) =>
-        duration(p1) + duration(p2)
-
-      case Pattern.Stack(p1, p2) =>
-        math.max(duration(p1), duration(p2))
-
-      case Pattern.Loop(p, n) =>
-        n * duration(p)
 
   // Evaluate a Pattern into a list of events using the denotational semantics
   def eval(pattern: Pattern): List[Event] =
@@ -70,14 +47,14 @@ object Interpreter:
         linearTransform(eval(p), d, 1.0)
 
       case Pattern.Cat(p1, p2) =>
-        eval(p1) ++ linearTransform(eval(p2), duration(p1), 1.0)
+        eval(p1) ++ linearTransform(eval(p2), Utils.duration(p1), 1.0)
 
       case Pattern.Stack(p1, p2) =>
         eval(p1) ++ eval(p2)
 
       case Pattern.Loop(p, n) =>
         val events = eval(p)
-        val period = duration(p)
+        val period = Utils.duration(p)
 
         (0 until n).toList.flatMap { i =>
           linearTransform(events, i * period, 1.0)
