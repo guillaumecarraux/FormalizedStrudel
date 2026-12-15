@@ -4,6 +4,8 @@ import java.io.File
 import scala.util.control.NonFatal
 
 object Main:
+  private val SECONDS_PER_UNIT = 1.0
+
   def main(args: Array[String]): Unit =
 
     if args.length != 1 then
@@ -29,7 +31,7 @@ object Main:
         println(s"Denotational and operational schedules agree: $equivalent")
 
         val events = denotational.sortBy(_.start)
-        println(s"Duration: ${Utils.duration(ast)}")
+        println(s"Duration: ${Utils.duration(ast) * SECONDS_PER_UNIT} seconds")
         println("Events:")
         events.foreach(println)
 
@@ -42,7 +44,7 @@ object Main:
           val outputDir = new File("outputs")
           outputDir.mkdirs()
 
-          AudioPlayer.save(events, new File(outputDir, s"$name.wav"))
+          AudioPlayer.save(events, new File(outputDir, s"$name.wav"), SECONDS_PER_UNIT)
 
       case failure: Parsed.Failure =>
         Console.err.println(s"Parsing failed: ${failure.trace().longMsg}")

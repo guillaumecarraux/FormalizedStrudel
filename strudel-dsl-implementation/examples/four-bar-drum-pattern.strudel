@@ -1,0 +1,12 @@
+/* Adapted from https://grimoire.jamesfraze.com/programming/strudel/sample-beats/ */
+
+slow(
+  stack(
+    stack(
+      cat(loop(sound([bd bd bd bd]), 3), sound([[bd bd] bd ~ bd])),
+      loop(cat(sound([~ sn ~ sn]), sound([~ sn ~ [sn sn]])), 2)
+    ),
+    loop(sound([hh hh hh hh hh hh hh hh]), 4)
+  ),
+  2
+)

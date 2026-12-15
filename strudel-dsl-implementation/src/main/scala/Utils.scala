@@ -6,6 +6,9 @@ object Utils:
     def duration(pattern: Pattern): Double =
         pattern match
         case Pattern.SoundPattern(b) =>
+            // 1 time unit
+            // ( = 1 second in the generated .wav file because
+            //   'secondsPerUnit = 1.0' in AudioPlayer.save())
             1.0
 
         case Pattern.Fast(p, f) =>

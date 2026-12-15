@@ -10,9 +10,17 @@ A source program is parsed into an Abstract Syntax Tree (AST), which is then eva
 flowchart LR
     A["Source program (.strudel)"] --> B["Parser (FastParse)"]
     B --> C["Abstract Syntax Tree (AST)"]
-    C --> D["Interpreter"]
-    D --> E["List of Events (sound, start, duration)"]
-    E --> F["Audio Player (FFmpeg)"]
+
+    C --> D["Denotational Interpreter"]
+    C --> S["Operational Scheduler"]
+
+    D --> E["List of Events<br/>(sound, start, duration)"]
+    S --> T["List of Events<br/>(sound, start, duration)"]
+
+    E --> V["Check Equivalence"]
+    T --> V
+
+    E --> F["Audio Renderer (FFmpeg)"]
     G["WAV samples (bd, sn, hh)"] --> F
     F --> H["outputs/<filename>.wav"]
 ```
