@@ -20,6 +20,8 @@ From the repository root, compile the proofs with:
 make compile
 ```
 
+The project was built with Rocq 9.3.0.
+
 ## Scala implementation
 
 More information about the Scala DSL, parser, interpreter, audio generation, and running the project is available in the [Scala implementation README](strudel-dsl-implementation/README.md).
