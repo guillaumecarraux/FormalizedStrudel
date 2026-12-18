@@ -66,8 +66,8 @@ Fixpoint denot_b (b : Beat) : EventSet :=
       end) l 0%nat (length l)
   end.
 
-(*Below, we make denoational cleaner by replacing the inner fixpoint with a helper
-(we need to keep it how it is annd replace in proofs, otherwise rocq cant prove denot_b's termination*)
+(* Below, we make denotational semantics cleaner by replacing the inner fixpoint with a helper.
+   We need to keep the original definition in denot_b; otherwise Rocq cannot prove denot_b's termination. *)
 Fixpoint denList (l : list Beat) (idx n : nat) : EventSet :=
 (*same body as in denot_b*)
   match l with
@@ -281,7 +281,7 @@ Proof.
       firstorder.
   - pose proof (run_children l H 0 (length l) st du _ T0 eq_refl) as Hchildren.
     destruct Hchildren.
-    destruct H0. simpl in H0. Search (_+ 0). rewrite Rmult_0_l in H0. rewrite Rplus_0_r in H0.
+    destruct H0. simpl in H0. rewrite Rmult_0_l in H0. rewrite Rplus_0_r in H0.
     exists x.
     split.
     eapply rt_trans.

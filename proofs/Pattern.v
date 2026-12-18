@@ -49,7 +49,6 @@ Fixpoint denot_p (p : Pattern) : EventSet :=
   end.
 
 
-(* merge events for stack, in right order *)
 Fixpoint merge_ev (A B : Schedule) : Schedule :=
     match A with
     | [] => B
@@ -79,7 +78,7 @@ Inductive step_p : (PatPW * Schedule) -> (PatPW * Schedule) -> Prop :=
 | PDelay : forall d q st sc W T,
     step_p ((delay d q, st, sc) :: W, T) ((q, st + sc * d, sc) :: W, T)
 | PCat : forall q1 q2 st sc W T,
-    (* #ideally we could compute dur q1 lazily, to only focus on q1 (and add the delay after). mightt be unusefuly hard  *)
+    (* Idealy, we could compute dur q1 lazily, to only process q1 and add the delay afterwards; this may be unnecessarily hard. *)
     step_p ((cat q1 q2, st, sc) :: W, T)
           ((q1, st, sc) :: (q2, st + sc * dur q1, sc) :: W, T)
 | PStack : forall q1 q2 st sc W T T1 T2,
@@ -132,7 +131,7 @@ induction A; simpl; intros.
     + destruct (Rle_dec (start a0) (start a)).
         * simpl.
         rewrite IHA.
-        simpl. Search "or_assoc". 
+        simpl.
         rewrite or_assoc.
         reflexivity.
         * simpl. rewrite IHB.
