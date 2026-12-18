@@ -71,9 +71,9 @@ Fixpoint merge_ev (A B : Schedule) : Schedule :=
 Definition PatPW := list (Pattern * R * R).
 
 Inductive step_p : (PatPW * Schedule) -> (PatPW * Schedule) -> Prop :=
-| PBeat: forall b st sc du W T T',
+| PBeat: forall b st sc W T T',
     step* ([(b, st, sc)], T) ([], T') ->
-    step_p ((beat b, st, du) :: W, T) (W, T') 
+    step_p ((beat b, st, sc) :: W, T) (W, T')
 | PFast : forall f q st sc W T,
     step_p ((fast f q, st, sc) :: W, T) ((q, st, sc / f) :: W, T)
 | PDelay : forall d q st sc W T,
@@ -151,7 +151,7 @@ Proof.
     revert W T W' T' Ex Ey.
     induction H; intros; subst.
     - apply rt_step. inversion H; subst; simpl; try constructor.
-        + eapply PBeat. exact H1.
+        + exact H1.
         + assumption.
         + assumption.
     - inversion Ey; subst. apply rt_refl.
