@@ -17,7 +17,6 @@ object Parser:
 
   // Beat sequences: [b1 b2 ... bk]
   def sublist[$: P]: P[Beat] =
-    // TODO: accepts []. Should use 'beat.rep(1)' if we want to require at least one beat instead
     P("[" ~ beat.rep ~ "]")
       .map(beats => Beat.Sublist(beats.toList))
 

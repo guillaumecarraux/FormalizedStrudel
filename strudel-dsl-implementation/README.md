@@ -71,15 +71,6 @@ Audio generation is implemented using FFmpeg.
 
 The WAV samples corresponding to the events are mixed according to the events' starting times.
 
-<!--
-The player uses the WAV sample's given playback length
-rather than cutting it down to the event's duration.
--->
-<!--
-TODO: Should we speed up the samples instead?
-I think not because 1 sound isn't expected to take 1 whole time period...
--->
-
 ## 7. Testing
 
 Automated tests can be run using:
