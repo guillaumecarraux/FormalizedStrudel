@@ -7,7 +7,12 @@ Formalized Strudel is a small music DSL inspired by Strudel. The project combine
 The Rocq proofs compare a pattern's denotational meaning with the events produced by an operational scheduler.
 
 - `Beat.v` defines Beats and proves that nested beats and sublists produce the same events through the denotational and operational definitions.
-- `Pattern.v` proves the same correspondence for patterns, including fast, delay, concatenation, stacking, and looping.
+
+The main result from this file is `beatSound`: it proves that operational and denotational semantics are equivalent
+
+- `Pattern.v` proves the same correspondence for patterns, including fast, delay, concatenation, stacking, and looping of patterns, including beats.
+
+Building on the previous file, `patternSound` proves equivalence of the operational and denotational semantics on patterns. This is the main result of this Rocq proof.
 
 From the repository root, compile the proofs with:
 

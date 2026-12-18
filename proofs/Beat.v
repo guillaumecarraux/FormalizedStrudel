@@ -34,11 +34,6 @@ Fixpoint Beat_custom_ind (P: Beat -> Prop)
       end) l)
   end.
 
-
-
-(* Sets:  *)
-
-
 Record event := { sound : Sound; start : R; duration : R }.
 
 Definition mk_ev (so : Sound) (st du : R) : event := {| sound := so; start := st; duration := du;|}.
@@ -71,11 +66,10 @@ Fixpoint denot_b (b : Beat) : EventSet :=
       end) l 0%nat (length l)
   end.
 
-(*lets make denoational cleaner by replacing the inner fixpoint with a helper
-(we need to keep it how it is annd replace in proofs, otherwise rocq cant prove denot. termination
-*)
+(*Below, we make denoational cleaner by replacing the inner fixpoint with a helper
+(we need to keep it how it is annd replace in proofs, otherwise rocq cant prove denot_b's termination*)
 Fixpoint denList (l : list Beat) (idx n : nat) : EventSet :=
-(*same body*)
+(*same body as in denot_b*)
   match l with
   | [] => noEvent
   | b :: tl => Union event
@@ -97,6 +91,8 @@ Qed.
 
 Compute (denot_b (single hh)). 
 
+(* Operational scheduler: *)
+
 Definition Schedule := list event.
 Definition PendingWork := list (Beat * R * R)%type.
 
@@ -117,8 +113,6 @@ Inductive step : (PendingWork * Schedule) -> (PendingWork * Schedule) -> Prop :=
          (children l st (du / INR (length l)) ++ W, T).
 
 Notation "'step*'" := (clos_refl_trans (PendingWork * Schedule)%type step).
-
-
 
 Lemma move_id : forall so st du,
   move st du (mk_ev so 0 1) = mk_ev so st du.
@@ -299,6 +293,7 @@ Proof.
 Qed.
 
 
+(* Main result (for this file): Both semantics for Beats are equivalent. *)
 Theorem beatSound : forall b, exists T,
   step* ([(b, 0, 1)], []) ([], T) /\
   forall e, denot_b b e <-> In e T.

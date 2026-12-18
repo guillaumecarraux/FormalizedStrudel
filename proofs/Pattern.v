@@ -36,6 +36,8 @@ Fixpoint dur (p : Pattern) : R :=
   | loop n q => INR n * dur q
   end.
 
+
+(* denotational semantics*)
 Fixpoint denot_p (p : Pattern) : EventSet :=
   match p with
   | beat b => denot_b b
@@ -64,6 +66,7 @@ Fixpoint merge_ev (A B : Schedule) : Schedule :=
     end.
 
 
+(* Operational Scheduler for patterns: *)
 
 Definition PatPW := list (Pattern * R * R).
 
@@ -192,18 +195,6 @@ induction n; simpl; intros; unfold Runs in *.
         firstorder.
 Qed.
     
-
-
-
-
-
-
-
-
-      
-
-
-
 Lemma psound_gen : forall p st sc T0, exists T, Runs p st sc T0 T.
 Proof. 
   induction p; simpl; intros.
@@ -270,6 +261,7 @@ Proof.
 Qed.
 
 
+(* Our main result: Running both semantics on any pattern will provide the same result*)
 Theorem patternSound : forall p, exists T,
   step_p* ([(p, 0, 1)], []) ([], T) /\
   forall e, denot_p p e <-> In e T.
@@ -284,23 +276,3 @@ Proof.
   rewrite <- lt_id .
   firstorder.
 Qed.
-
-(* Declare Custom Entry beat.
-Declare Custom Entry beatlist.
-
-Notation "[ h l ]" := (sublist h l)
-  (h custom beat, l custom beatlist, at level 0).   (* entry point, in term scope *)
-
-Notation "<{ x }>" := x (x custom beat).            (* optional, for explicit scope *)
-
-Notation "'~'" := silence (in custom beat at level 0).
-Notation "'bd'" := (single bd) (in custom beat at level 0).
-Notation "'sn'" := (single sn) (in custom beat at level 0).
-Notation "'hh'" := (single hh) (in custom beat at level 0).
-Notation "[ h l ]" := (sublist h l)
-  (in custom beat at level 0, h custom beat at level 0, l custom beatlist at level 0).
-
-Notation "" := nil (in custom beatlist at level 0).
-Notation "x l" := (cons x l)
-  (in custom beatlist at level 0, x custom beat at level 0, l custom beatlist at level 0).
-*) 
