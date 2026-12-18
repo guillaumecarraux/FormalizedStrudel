@@ -38,7 +38,3 @@ class ParserSuite extends munit.FunSuite:
       fastparse.parse("fast(sound(bd))", Parser.root(using _))
 
     assert(result.isInstanceOf[fastparse.Parsed.Failure])
-
-  // TODO: Maybe add tests for every operator, including recursive combinations
-  // TODO: Test that 'fast(sound(bd), 0)' is rejected
-  // TODO: Test parsing // and /* ... */ comments
